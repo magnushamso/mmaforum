@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MMAforum – kamper, resultater, rankinger og champions</title>
+  <meta name="description" content="Kommende kamper, resultater, rankinger, champions og nyheter fra MMA, grappling og boksing.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d7263d'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/"><span class="logo" id="logo">M</span><span id="brandName">MMAforum</span></a>
+      <p class="tagline" id="tagline">MMA, grappling og boksing – kamper, resultater, rankinger og champions</p>
+    </div>
+    <nav class="tabs wrap" id="tabs" aria-label="Seksjoner">
+      <button data-tab="upcoming" class="active">Kommende</button>
+      <button data-tab="results">Resultater</button>
+      <button data-tab="rankings">Rankinger</button>
+      <button data-tab="champions">Champions</button>
+      <button data-tab="news">Nyheter</button>
+      <button data-tab="sources">Kilder</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="filters" id="filters"></div>
+    <section id="view" aria-live="polite"></section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Data hentes automatisk fra organisasjonenes egne nettsider: UFC.com, pflmma.com, onefc.com, adcombat.com, ibjjf.com og IBF (som også oppgir WBA-, WBC- og WBO-mestere). Nyheter hentes via RSS fra kildene som er oppgitt. Vi viser bare titler og lenker til nyhetssakene. Alle tider er norsk tid.</p>
+    <p id="updated"></p>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

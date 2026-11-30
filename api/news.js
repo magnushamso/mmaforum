@@ -10,7 +10,9 @@ export default async function handler(req, res) {
     const seen = new Set();
     const items = settled
       .flatMap((r, i) => (r.status === 'fulfilled' ? r.value.slice(0, feeds[i].limit || 25) : []))
-      .filter((i) => (seen.has(i.url) ? false : seen.add(i.url)))
+      // Hopp over videoopptak/strømmer (f.eks. «Replay: Mat 5 - …») og like titler fra flere kilder
+      .filter((i) => !/^(replay|live|watch)\b|\bmat \d+\b/i.test(i.title))
+      .filter((i) => { const k = i.title.toLowerCase(); return seen.has(i.url) || seen.has(k) ? false : (seen.add(i.url), seen.add(k)); })
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
       .slice(0, 200);
     const failed = settled.map((r, i) => (r.status === 'rejected' ? feeds[i].name : null)).filter(Boolean);

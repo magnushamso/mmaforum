@@ -77,6 +77,7 @@
 
   // ---------- Filter-UI ----------
   const state = { org: 'all', sport: 'all', q: '', pastShown: 30 };
+  const isSub = site === SITES.sub;
   function chips(options, key, onChange, withSearch) {
     filters.innerHTML = options.map(([v, l]) => `<button class="chip${state[key] === v ? ' active' : ''}" data-v="${esc(v)}">${esc(l)}</button>`).join('') +
       (withSearch ? `<input class="search" type="search" placeholder="${esc(withSearch)}" value="${esc(state.q)}" aria-label="Søk">` : '');
@@ -225,7 +226,9 @@
   }
 
   // ---------- Nyheter ----------
+  let newsDefaulted = false;
   async function renderNews() {
+    if (isSub && !newsDefaulted) { state.sport = 'grappling'; newsDefaulted = true; }
     loading();
     try {
       const d = await api('/api/news');
@@ -263,6 +266,7 @@
       ['BJJ Heroes', 'https://www.bjjheroes.com/', 'Utøverdatabase med kamprekorder'],
       ['Jits Magazine', 'https://jitsmagazine.com/', 'Nyheter og resultater (RSS her)'],
       ['BJJEE', 'https://www.bjjee.com/', 'Nyheter (RSS her)'],
+      ['BJJ World', 'https://bjj-world.com/', 'Nyheter, teknikk og anmeldelser (RSS her)'],
       ['ONE Championship', 'https://www.onefc.com/', 'Submission grappling-titler'],
     ]],
     ['Boksing', [

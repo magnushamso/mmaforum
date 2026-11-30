@@ -9,10 +9,10 @@ export default async function handler(req, res) {
     const settled = await Promise.allSettled(feeds.map(readFeed));
     const seen = new Set();
     const items = settled
-      .flatMap((r) => (r.status === 'fulfilled' ? r.value.slice(0, 25) : []))
+      .flatMap((r, i) => (r.status === 'fulfilled' ? r.value.slice(0, feeds[i].limit || 25) : []))
       .filter((i) => (seen.has(i.url) ? false : seen.add(i.url)))
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-      .slice(0, 150);
+      .slice(0, 200);
     const failed = settled.map((r, i) => (r.status === 'rejected' ? feeds[i].name : null)).filter(Boolean);
     send(res, { updated: new Date().toISOString(), items, failed }, 600);
   } catch (e) { fail(res, e); }
